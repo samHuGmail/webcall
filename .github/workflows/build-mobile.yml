@@ -62,8 +62,14 @@ jobs:
         run: |
           cd ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO archive -archivePath $PWD/build/LinkCall.xcarchive
-      - name: Upload iOS Archive
+      # - name: Upload iOS Archive
+      - name: Package unsigned IPA
+        run: |
+          mkdir Payload
+          cp -R ios/App/build/LinkCall.xcarchive/Products/Applications/App.app Payload/
+          zip -qry LinkCall-unsigned.ipa Payload
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: linkcall-ios-xcarchive
-          path: ios/App/build/LinkCall.xcarchive
+          name: linkcall-ios-ipa
+          path: LinkCall-unsigned.ipa
